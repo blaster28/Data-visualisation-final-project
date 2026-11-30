@@ -36,9 +36,10 @@ with tab1:
     if ctx["compare_2025"]:
         st.subheader("2025 vs 2026")
         ry = E.sentiment_years({2025: ctx["fr25"], 2026: fr})
-        ui.hbar(ry.table, color="year", xmax=100)
-        ui.population_caption({f"France {y}": n for y, n in ry.bases.items()}, ctx["filters"],
-                              who=USERS, note="Libellés regroupés en 3 niveaux (voir docs/HARMONISATION.md).")
+        if ui.enough(ry.base):
+            ui.hbar(ry.table, color="year", xmax=100)
+            ui.population_caption({f"France {y}": n for y, n in ry.bases.items()}, ctx["filters"],
+                                  who=USERS, note="Libellés regroupés en 3 niveaux (voir docs/HARMONISATION.md).")
     st.subheader("Satisfaction au travail selon l'usage")
     rj = E.jobsat_by_usage(fr)
     if not rj.table.empty:
@@ -51,15 +52,17 @@ with tab2:
     view = st.radio("Indicateur", ["Utilité perçue", "Effet sur la satisfaction"], horizontal=True)
     if view == "Utilité perçue":
         r = E.usefulness(fr)
-        ui.hbar(r.table, xmax=100)
-        ui.population_caption({"France 2026 (plus petite base par tâche)": r.base}, ctx["filters"],
-                              who=USERS, note="« Not applicable » retiré du dénominateur.")
+        if ui.enough(r.base):
+            ui.hbar(r.table, xmax=100)
+            ui.population_caption({"France 2026 (plus petite base par tâche)": r.base}, ctx["filters"],
+                                  who=USERS, note="« Not applicable » retiré du dénominateur.")
     else:
         r = E.satisfaction(fr)
-        ui.hbar(r.table, color="effect", xmax=100,
-                color_map={"Satisfaction en hausse": "#1f5fa8", "Satisfaction en baisse": "#d9822b"})
-        ui.population_caption({"France 2026 (plus petite base par tâche)": r.base}, ctx["filters"],
-                              who=USERS)
+        if ui.enough(r.base):
+            ui.hbar(r.table, color="effect", xmax=100,
+                    color_map={"Satisfaction en hausse": "#1f5fa8", "Satisfaction en baisse": "#d9822b"})
+            ui.population_caption({"France 2026 (plus petite base par tâche)": r.base}, ctx["filters"],
+                                  who=USERS)
 
 with tab3:
     top = st.slider("Nombre de tâches", 5, 15, 10)
