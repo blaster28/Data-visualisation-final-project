@@ -1,0 +1,7 @@
+# Les données ne sont jamais versionnées : scripts/download_data.py les télécharge
+data/
+*.part
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.streamlit/secrets.toml

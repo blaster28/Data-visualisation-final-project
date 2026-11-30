@@ -1,0 +1,12 @@
+[project]
+name = "soai"
+version = "1.0.0"
+description = "Analyse de l'IA chez les répondants français du Stack Overflow Developer Survey 2026"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
