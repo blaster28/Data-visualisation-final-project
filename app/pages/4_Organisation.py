@@ -2,10 +2,12 @@
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Axe 4 · Organisation", layout="wide")
-import ui  # noqa: E402
+import ui
 from soai import population as P  # noqa: E402
 from soai.axes import organisation as O  # noqa: E402
+
+_ = ui.t
+st.set_page_config(page_title=_("Axe 4 · Organisation"), layout="wide")
 
 ctx = ui.sidebar()
 fr, world = ctx["fr26"], ctx["w26"]
@@ -24,20 +26,21 @@ def fr_world(func):
     return r, table, bases
 
 
-tab1, tab2, tab3, tab4 = st.tabs(["Règles d'usage", "Choix des outils",
-                                  "Critères d'adoption", "Pilotage"])
+tab1, tab2, tab3, tab4 = st.tabs([_("Règles d'usage"), _("Choix des outils"),
+                                  _("Critères d'adoption"), _("Pilotage")])
 
 with tab1:
     r, table, bases = fr_world(O.policy)
     if ui.enough(r.base):
         ui.hbar(table, y="label", color="scope")
         ui.population_caption(bases, ctx["filters"])
-    st.subheader("Selon la taille de l'entreprise")
-    answer = st.selectbox("Situation affichée", list(O.POLICY_FR.values()), index=1)
+    st.subheader(_("Selon la taille de l'entreprise"))
+    # Les options restent en français (clés de l'analyse) ; format_func traduit l'affichage
+    answer = st.selectbox(_("Situation affichée"), list(O.POLICY_FR.values()), index=1, format_func=_)
     rb = O.policy_by(fr, "org_band", P.ORG_ORDER)
     sub = rb.table[rb.table["label"] == answer]
     if sub.empty:
-        st.warning("Aucun groupe n'atteint le seuil de répondants.")
+        st.warning(_("Aucun groupe n'atteint le seuil de répondants."))
     else:
         ui.hbar(sub, y="group", sort=False)
         ui.population_caption({"France 2026": rb.base}, ctx["filters"], note=rb.note)
@@ -53,7 +56,8 @@ with tab3:
     if ui.enough(r.base):
         ui.hbar(table, color="scope")
         ui.population_caption(bases, ctx["filters"],
-                              note=r.note + " Réponses « Not sure » retirées du décompte des critères.")
+                              note=ui.note(r.note) + " "
+                                   + _("Réponses « Not sure » retirées du décompte des critères."))
 
 with tab4:
     r, table, bases = fr_world(O.governance_actions)

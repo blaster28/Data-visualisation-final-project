@@ -46,6 +46,10 @@ In the sidebar, shared filters (role, experience, company size, position) apply 
 kept when moving from one page to another. Two toggles add the "all countries" reference and the
 comparison with 2025, only on harmonised variables.
 
+The app is available in **French and English**: the `Langue / Language` selector at the top of the
+sidebar switches every page (navigation, filters, charts, captions) and is kept from one page to another.
+French is the source language; English texts live in `src/soai/i18n.py`.
+
 Under **every figure**, a caption states the population (who, filters), the year and the number of
 respondents who answered the question. Below 30 respondents, no percentage is shown.
 

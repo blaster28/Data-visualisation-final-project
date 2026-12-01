@@ -2,17 +2,19 @@
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Axe 3 · Confiance", layout="wide")
-import ui  # noqa: E402
+import ui
 from soai import population as P  # noqa: E402
 from soai.axes import trust as T  # noqa: E402
+
+_ = ui.t
+st.set_page_config(page_title=_("Axe 3 · Confiance"), layout="wide")
 
 ctx = ui.sidebar()
 fr, world = ctx["fr26"], ctx["w26"]
 ui.page_header("Axe 3 · Confiance et qualité",
                "Jusqu'où les développeurs font-ils confiance à l'IA, et que leur coûtent ses erreurs ?",
                owner="Maxime Curie")
-USERS = f"{ui.POPULATION_LABEL}, utilisant des outils d'IA"
+USERS = ui.population() + _(", utilisant des outils d'IA")
 
 
 def fr_world(func, label="answer"):
@@ -25,23 +27,25 @@ def fr_world(func, label="answer"):
     return r, table, bases
 
 
-tab1, tab2, tab3, tab4 = st.tabs(["Niveau de confiance", "Tâches complexes",
-                                  "Erreurs coûteuses", "Vérification"])
+tab1, tab2, tab3, tab4 = st.tabs([_("Niveau de confiance"), _("Tâches complexes"),
+                                  _("Erreurs coûteuses"), _("Vérification")])
 
 with tab1:
     r, table, bases = fr_world(T.trust_profile)
     if ui.enough(r.base):
         ui.hbar(table, y="label", color="scope")
         ui.population_caption(bases, ctx["filters"], who=USERS)
-    st.subheader("Selon le profil")
+    st.subheader(_("Selon le profil"))
+    # Les options restent en français (clés de l'analyse) ; format_func traduit l'affichage
     groups = {"Expérience": ("exp_band", P.EXP_LABELS), "Rôle": ("role_group", P.ROLE_ORDER),
               "Taille d'entreprise": ("org_band", P.ORG_ORDER)}
-    g = st.selectbox("Comparer selon", list(groups))
-    answer = st.selectbox("Niveau de confiance affiché", list(T.TRUST_FR.values()), index=2)
+    g = st.selectbox(_("Comparer selon"), list(groups), format_func=_)
+    answer = st.selectbox(_("Niveau de confiance affiché"), list(T.TRUST_FR.values()), index=2,
+                          format_func=_)
     rb = T.trust_by(fr, *groups[g])
     sub = rb.table[rb.table["label"] == answer]
     if sub.empty:
-        st.warning("Aucun groupe n'atteint le seuil de répondants.")
+        st.warning(_("Aucun groupe n'atteint le seuil de répondants."))
     else:
         ui.hbar(sub, y="group", sort=False)
         ui.population_caption({"France 2026": rb.base}, ctx["filters"], who=USERS, note=rb.note)
@@ -56,8 +60,8 @@ with tab2:
         ry = T.complex_years({2025: ctx["fr25"], 2026: fr})
         ui.hbar(ry.table, y="label", color="year")
         ui.population_caption({f"France {y}": n for y, n in ry.bases.items()}, ctx["filters"],
-                              who=USERS, note="Mêmes modalités les deux années ; base limitée aux "
-                                              "utilisateurs d'IA (voir docs/HARMONISATION.md).")
+                              who=USERS, note=_("Mêmes modalités les deux années ; base limitée aux "
+                                                "utilisateurs d'IA (voir docs/HARMONISATION.md)."))
 
 with tab3:
     r, table, bases = fr_world(T.disruptions)

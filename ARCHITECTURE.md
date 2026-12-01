@@ -28,6 +28,7 @@ so-ia-france/
 │   ├── population.py           # Colonnes harmonisées 2025/2026, sélection de la population
 │   ├── analysis.py             # Fonctions de calcul partagées + objet Result
 │   ├── headline.py             # Indicateurs du tableau de bord principal
+│   ├── i18n.py                 # Traduction français -> anglais de l'interface (dictionnaire EN)
 │   └── axes/                   # Une logique par axe (un module par membre)
 │       ├── adoption.py  tools.py  trust.py  organisation.py  experience.py
 ├── scripts/download_data.py    # Téléchargement des données officielles
@@ -35,6 +36,25 @@ so-ia-france/
 ├── tests/                      # Tests de la logique (pytest)
 └── docs/                       # Cadrage, harmonisation, organisation Git
 ```
+
+## Langue (français / anglais)
+
+Le français est la langue source : les modules d'analyse produisent des libellés français et ne
+connaissent pas la langue d'affichage. La traduction se fait au dernier moment, dans `app/` :
+
+- `src/soai/i18n.py` contient le dictionnaire `EN` (texte français -> texte anglais), la traduction
+  des notes dynamiques (groupes masqués) et les formats de nombres (`38 %` / `38%`, `1 190` / `1,190`).
+  Un texte absent du dictionnaire est affiché tel quel (réponses brutes du questionnaire, déjà en anglais).
+- `ui.sidebar()` affiche le sélecteur `Langue / Language` ; le choix est gardé dans
+  `st.session_state["p_lang"]`, comme les filtres communs.
+- `ui.t()` traduit un texte, `ui.hbar()` et `ui.population_caption()` traduisent les tableaux,
+  les légendes et les notes. Les widgets gardent des valeurs françaises (elles servent à filtrer)
+  et n'en traduisent que l'affichage avec `format_func=ui.t`.
+- `app/Accueil.py` déclare la navigation avec `st.navigation` pour que les titres des pages
+  suivent la langue.
+
+Pour ajouter un texte : l'écrire en français dans `_("...")` et ajouter sa traduction dans `EN`.
+`tests/test_i18n.py` échoue si une traduction manque.
 
 ## Flux des données
 
