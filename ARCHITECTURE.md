@@ -6,13 +6,14 @@ Principe : **l'analyse est séparée de l'interface.**
 - `app/` ne contient que de l'affichage : widgets, cache, graphiques, légendes de population.
 
 Chaque fonction d'analyse renvoie un objet `Result` (`src/soai/analysis.py`) qui transporte le tableau
-calculé **et** la base de calcul (nombre de répondants ayant répondu). C'est ce qui permet d'afficher
+calculé et la base de calcul (nombre de répondants ayant répondu). C'est ce qui permet d'afficher
 la population sous chaque figure sans la recalculer à part.
 
 ## Arborescence
 
 ```
-so-ia-france/
+Data-visualisation-final-project/
+├── .github/workflows/tests.yml  # CI : pytest sur chaque PR et chaque push sur main
 ├── app/                        # Interface Streamlit
 │   ├── Accueil.py              # Tableau de bord principal (point d'entrée)
 │   ├── ui.py                   # Cache, filtres communs, graphiques, légende de population
@@ -70,7 +71,8 @@ flowchart LR
 ```
 
 1. **Téléchargement** (`loading.download`) : depuis `media.githubusercontent.com` (le lien « raw »
-   ne renvoie qu'un pointeur Git LFS : un garde-fou vérifie la taille du fichier).
+   ne renvoie qu'un pointeur Git LFS : `download` refuse un fichier qui commence par l'en-tête d'un
+   pointeur). Le fichier est d'abord écrit en `.part`, puis renommé : une coupure ne laisse pas de CSV tronqué.
 2. **Lecture** (`loading.load_survey`) : seules les colonnes listées dans `population.COLUMNS_2026`
    et `COLUMNS_2025` sont lues, ce qui accélère le chargement.
 3. **Harmonisation** (`population.build_2026`, `build_2025`) : ajout de colonnes en minuscules,
@@ -94,7 +96,7 @@ flowchart LR
 | Message et chiffres clés | `Accueil.py` | `headline.kpis`, `headline.trust_profile` |
 | Comparaison 2025 (option) | interrupteur `compare_2025` | `analysis.compare_years`, fonctions `*_years` des axes |
 | Référence « tous pays » | interrupteur `show_world` | `population.select(scope="Monde")` |
-| Axe 1 · Adoption | `pages/1_Adoption.py` | `axes/adoption.py` : `tool_types`, `frequency`, `daily_hours`, `adoption_by`, `adoption_years`, `learning` |
+| Axe 1 · Adoption | `pages/1_Adoption.py` | `axes/adoption.py` : `usage_by`, `usage_by_years`, `tool_types`, `frequency`, `daily_share`, `by_work_setting` |
 | Axe 2 · Outils | `pages/2_Outils.py` | `axes/tools.py` : `used_vs_wanted`, `retention`, `vendor_years`, `tool_share` |
 | Axe 3 · Confiance | `pages/3_Confiance.py` | `axes/trust.py` : `trust_profile`, `trust_by`, `complex_tasks`, `complex_years`, `disruptions`, `verification` |
 | Axe 4 · Organisation | `pages/4_Organisation.py` | `axes/organisation.py` : `policy`, `policy_by`, `strategy`, `adoption_criteria`, `governance_actions` |
@@ -108,7 +110,7 @@ flowchart LR
 | Table harmonisée d'une année (tous pays) | `@st.cache_data` sur `ui.load_year(year)` | Lire et harmoniser un CSV de ~120 Mo prend quelques secondes : fait une seule fois par année et par serveur. |
 | Fichiers CSV | disque (`data/raw/`) | Téléchargés une seule fois. |
 
-Les filtres et agrégations **ne sont pas** mis en cache : sur quelques centaines à quelques dizaines
+Les filtres et agrégations ne sont pas mis en cache : sur quelques centaines à quelques dizaines
 de milliers de lignes, ils sont recalculés instantanément à chaque interaction, ce qui évite des
 entrées de cache inutiles pour chaque combinaison de filtres.
 
@@ -131,3 +133,10 @@ propres à un axe (onglet, regroupement, outil choisi) restent locaux à la page
    `population.build_*` sont comparées ; règles écrites dans `docs/HARMONISATION.md`.
 3. **Répondants volontaires** : `config.SURVEY_CAVEAT`, affiché dans la barre latérale et en bas de l'accueil ;
    les textes parlent de « répondants », jamais de « développeurs français ».
+
+## Tests et déploiement
+
+GitHub Actions lance `pytest` sur chaque Pull Request et chaque push sur `main`
+(`.github/workflows/tests.yml`). Les tests portent sur `src/soai/` avec de petits tableaux écrits à la
+main : ils ne téléchargent pas les données. Streamlit Community Cloud redéploie `main` à chaque push ;
+au premier lancement, l'application télécharge les données (une à deux minutes).

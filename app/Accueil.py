@@ -65,7 +65,7 @@ def home():
         st.subheader(_("Ce que cela implique pour le sponsor"))
         pol = k_fr["optional_policy"]
         st.markdown(_("""
-1. **L'usage est déjà là.** L'enjeu n'est plus l'adoption mais l'encadrement :
+1. **L'usage est déjà là.** Reste à l'encadrer :
    dans {pct} des cas (n = {n}), l'usage de l'IA est encore
    laissé à l'initiative de chacun.
 2. **La vérification est le vrai coût caché.** Le premier motif de perte de temps
