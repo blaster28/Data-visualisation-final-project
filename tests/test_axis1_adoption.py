@@ -36,7 +36,8 @@ def test_frequency_drops_tools_below_min_n():
     res = A.frequency(df)
     assert set(res.table["answer"]) == {"Assistants / agents de code"}
     assert res.bases == {"Assistants / agents de code": 40}
-    assert dict(zip(res.table["freq"], res.table["pct"])) == {"Tous les jours": 50.0, "Chaque semaine": 50.0}
+    assert dict(zip(res.table["freq"], res.table["pct"])) == {"Tous les jours": 50.0, "Chaque semaine": 50.0,
+                                                              "Mensuel ou moins": 0.0}
 
 
 def test_tool_types_translates_labels():
