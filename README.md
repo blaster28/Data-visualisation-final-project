@@ -1,72 +1,73 @@
-# Assistants de code : adoptés, mais sous contrôle
+# Coding assistants: adopted, but kept under control
 
-Application Streamlit d'analyse du **Stack Overflow Developer Survey 2026** (avec comparaison 2025 en option),
-réalisée pour un sponsor du marché français : **une ESN (entreprise de services du numérique) qui équipe
-ses développeurs d'assistants de code IA**.
+Streamlit analytics app built on the **Stack Overflow Developer Survey 2026** (with an optional comparison
+with 2025), designed for a sponsor of the French market: **an IT services company (ESN) that equips its
+developers with AI coding assistants**.
 
-- **Thème :** IA
-- **Population :** répondants volontaires résidant en France, en emploi ou indépendants (n = 661 en 2026, 1 190 en 2025)
-- **Message du tableau de bord :** les développeurs répondants en France ont adopté l'assistant de code au quotidien,
-  mais ne lui font confiance que sous contrôle. Équiper les équipes ne suffit pas, il faut organiser la vérification.
+- **Theme:** AI
+- **Population:** volunteer respondents living in France, employed or self-employed (n = 661 in 2026, 1,190 in 2025)
+- **Main dashboard message:** developers who responded in France have adopted coding assistants for daily use,
+  but only trust them under control. Equipping teams is not enough: verification has to be organised.
 
-> Les répondants sont des volontaires ayant répondu à une enquête en ligne. Les pourcentages décrivent
-> ces répondants, jamais l'ensemble des développeurs en France.
+> Respondents are volunteers who answered an online survey. Percentages describe these respondents,
+> never all developers in France.
 
-## Lancer l'application (depuis un clone neuf)
+## Run the app (from a fresh clone)
 
-Python 3.10 ou plus récent.
+Python 3.10 or later.
 
 ```bash
-git clone https://github.com/blaster28/Data-visualisation-final-project.git && cd Data-visualisation-final-project
+git clone https://github.com/blaster28/Data-visualisation-final-project.git
+cd Data-visualisation-final-project
 python -m venv .venv
-source .venv/bin/activate            # Windows : .venv\Scripts\activate
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/download_data.py      # ~260 Mo, télécharge 2026 et 2025 dans data/raw/
+python scripts/download_data.py      # ~260 MB, downloads 2026 and 2025 into data/raw/
 streamlit run app/Accueil.py
 ```
 
-Si vous sautez l'étape de téléchargement, l'application télécharge les fichiers au premier lancement.
-Les données ne sont **jamais** versionnées (`data/` est dans `.gitignore`).
+If you skip the download step, the app downloads the files on first launch.
+The data is **never** committed (`data/` is listed in `.gitignore`).
 
-Tests : `pytest`
+Tests: `pytest`
 
-## Contenu de l'application
+## What the app contains
 
-| Page | Question | Responsable |
+| Page | Question | Owner |
 |---|---|---|
-| Accueil | Message pour le sponsor : 4 chiffres clés, profil de confiance, recommandations | Groupe |
-| 1 · Adoption | Qui utilise l'IA au travail, quels outils, avec quelle intensité ? | Illan Seghir |
-| 2 · Outils | Quels assistants et fournisseurs de modèles sont utilisés, souhaités, conservés ? | Johan Lin |
-| 3 · Confiance | Jusqu'où fait-on confiance à l'IA, et que coûtent ses erreurs ? | Maxime Curie |
-| 4 · Organisation | Comment les entreprises encadrent-elles l'IA ? | Alexis Hubert |
-| 5 · Expérience | Comment les développeurs vivent-ils l'IA au quotidien ? | Thomas Ponchel |
+| Home (`Accueil`) | Message for the sponsor: 4 key figures, trust profile, recommendations | Group |
+| 1 · Adoption | Who uses AI at work, which tools, how intensively? | Illan Seghir |
+| 2 · Tools (`Outils`) | Which coding assistants and model vendors are used, wanted, kept? | Johan Lin |
+| 3 · Trust (`Confiance`) | How far do respondents trust AI, and what do its errors cost? | Maxime Curie |
+| 4 · Organisation | How do companies frame the use of AI? | Alexis Hubert |
+| 5 · Experience | How do developers experience AI day to day? | Thomas Ponchel |
 
-Dans la barre latérale, des filtres communs (rôle, expérience, taille d'entreprise, position) s'appliquent
-à toutes les pages et sont conservés d'une page à l'autre. Deux interrupteurs ajoutent la référence
-« tous pays » et la comparaison avec 2025, uniquement sur les variables harmonisées.
+In the sidebar, shared filters (role, experience, company size, position) apply to every page and are
+kept when moving from one page to another. Two toggles add the "all countries" reference and the
+comparison with 2025, only on harmonised variables.
 
-Sous **chaque figure**, une légende indique la population (qui, filtres), l'année et le nombre de
-répondants ayant répondu à la question. En dessous de 30 répondants, aucun pourcentage n'est affiché.
+Under **every figure**, a caption states the population (who, filters), the year and the number of
+respondents who answered the question. Below 30 respondents, no percentage is shown.
 
 ## Documentation
 
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) : fonctionnalités, fichiers et fonctions, flux de données, cache, session
-- [`docs/CADRAGE.md`](docs/CADRAGE.md) : sponsor, message, cinq axes et maquette
-- [`docs/HARMONISATION.md`](docs/HARMONISATION.md) : correspondance des questions et réponses 2025 ↔ 2026
-- [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) : organisation du dépôt et des branches
-- [`notebooks/01_exploration.ipynb`](notebooks/01_exploration.ipynb) : exploration commune des données
+- [`ARCHITECTURE.md`](ARCHITECTURE.md): features, files and functions, data flow, cache, session data
+- [`docs/CADRAGE.md`](docs/CADRAGE.md): sponsor, message, five axes and mockup
+- [`docs/HARMONISATION.md`](docs/HARMONISATION.md): mapping of questions and answers between 2025 and 2026
+- [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md): repository and branch organisation
+- [`notebooks/01_exploration.ipynb`](notebooks/01_exploration.ipynb): shared exploration of the data
 
 ## Sources
 
-- Données : [StackExchange/Survey](https://github.com/StackExchange/Survey), dossiers `packages/archive/2026` et `packages/archive/2025`
-- Résultats officiels : [survey.stackoverflow.co/2026](https://survey.stackoverflow.co/2026) et [survey.stackoverflow.co/2025](https://survey.stackoverflow.co/2025)
+- Data: [StackExchange/Survey](https://github.com/StackExchange/Survey), folders `packages/archive/2026` and `packages/archive/2025`
+- Official results: [survey.stackoverflow.co/2026](https://survey.stackoverflow.co/2026) and [survey.stackoverflow.co/2025](https://survey.stackoverflow.co/2025)
 
-## Équipe
+## Team
 
-| Membre | Axe | Branche |
+| Member | Axis | Branch |
 |---|---|---|
 | Illan Seghir | 1 · Adoption | `feature/adoption` |
-| Johan Lin | 2 · Outils | `feature/outils` |
-| Maxime Curie | 3 · Confiance | `feature/confiance` |
+| Johan Lin | 2 · Tools | `feature/outils` |
+| Maxime Curie | 3 · Trust | `feature/confiance` |
 | Alexis Hubert | 4 · Organisation | `feature/organisation` |
-| Thomas Ponchel | 5 · Expérience | `feature/experience` |
+| Thomas Ponchel | 5 · Experience | `feature/experience` |
