@@ -3,7 +3,7 @@
 ## Thème et sponsor
 
 - **Thème :** IA
-- **Sponsor :** le département innovation / delivery d'une **ESN française** (entreprise de services du
+- **Sponsor :** le département innovation / delivery d'une ESN française (entreprise de services du
   numérique) qui équipe ses développeurs d'assistants de code IA et veut décider comment encadrer ce
   déploiement.
 - **Décision que l'application doit éclairer :** faut-il seulement distribuer des licences, ou

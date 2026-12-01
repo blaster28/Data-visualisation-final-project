@@ -6,7 +6,7 @@ Principe : **l'analyse est séparée de l'interface.**
 - `app/` ne contient que de l'affichage : widgets, cache, graphiques, légendes de population.
 
 Chaque fonction d'analyse renvoie un objet `Result` (`src/soai/analysis.py`) qui transporte le tableau
-calculé **et** la base de calcul (nombre de répondants ayant répondu). C'est ce qui permet d'afficher
+calculé et la base de calcul (nombre de répondants ayant répondu). C'est ce qui permet d'afficher
 la population sous chaque figure sans la recalculer à part.
 
 ## Arborescence
@@ -90,7 +90,7 @@ flowchart LR
 | Table harmonisée d'une année (tous pays) | `@st.cache_data` sur `ui.load_year(year)` | Lire et harmoniser un CSV de ~120 Mo prend quelques secondes : fait une seule fois par année et par serveur. |
 | Fichiers CSV | disque (`data/raw/`) | Téléchargés une seule fois. |
 
-Les filtres et agrégations **ne sont pas** mis en cache : sur quelques centaines à quelques dizaines
+Les filtres et agrégations ne sont pas mis en cache : sur quelques centaines à quelques dizaines
 de milliers de lignes, ils sont recalculés instantanément à chaque interaction, ce qui évite des
 entrées de cache inutiles pour chaque combinaison de filtres.
 

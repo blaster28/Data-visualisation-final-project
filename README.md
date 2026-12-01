@@ -1,8 +1,8 @@
 # Coding assistants: adopted, but kept under control
 
-Streamlit analytics app built on the **Stack Overflow Developer Survey 2026** (with an optional comparison
-with 2025), designed for a sponsor of the French market: **an IT services company (ESN) that equips its
-developers with AI coding assistants**.
+Streamlit analytics app built on the Stack Overflow Developer Survey 2026 (with an optional comparison
+with 2025), designed for a sponsor of the French market: an IT services company (ESN) that equips its
+developers with AI coding assistants.
 
 - **Theme:** AI
 - **Population:** volunteer respondents living in France, employed or self-employed (n = 661 in 2026, 1,190 in 2025)
@@ -27,7 +27,7 @@ streamlit run app/Accueil.py
 ```
 
 If you skip the download step, the app downloads the files on first launch.
-The data is **never** committed (`data/` is listed in `.gitignore`).
+The data is never committed (`data/` is listed in `.gitignore`).
 
 Tests: `pytest`
 
@@ -46,7 +46,7 @@ In the sidebar, shared filters (role, experience, company size, position) apply 
 kept when moving from one page to another. Two toggles add the "all countries" reference and the
 comparison with 2025, only on harmonised variables.
 
-Under **every figure**, a caption states the population (who, filters), the year and the number of
+Under every figure, a caption states the population (who, filters), the year and the number of
 respondents who answered the question. Below 30 respondents, no percentage is shown.
 
 ## Documentation
