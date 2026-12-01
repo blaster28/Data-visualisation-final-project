@@ -30,6 +30,8 @@ changement de pratiques.
 | `org_band` | `OrgSize` | `OrgSize` | Mêmes libellés, regroupés en 5 tranches ; « I don’t know » → manquant. |
 | `ic_pm` | `ICorPM` (2 modalités) | `ICorPM` (4 modalités) | 2026 ramené à 2 modalités : contributeur individuel (y compris senior/staff) / manager (y compris « both »). |
 | `job_sat` | `JobSat` (0-10) | `JobSat` (0-10) | Identique. |
+| `work_setting` (mode de travail) | `RemoteWork` | `WorkSetting` | Mêmes 5 libellés, mot pour mot : pas de recodage. Sert au filtre et au découpage de l'axe 1. |
+| `Age` | `Age` | `Age` | Mêmes libellés ; « Under 18 years old » et « Prefer not to say » sont exclus du découpage de l'axe 1. |
 
 ## 3. Bases de calcul : une différence de routage à corriger
 
