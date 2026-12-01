@@ -17,7 +17,7 @@ ses développeurs d'assistants de code IA**.
 Python 3.10 ou plus récent.
 
 ```bash
-git clone <url-du-depot> && cd so-ia-france
+git clone https://github.com/blaster28/Data-visualisation-final-project.git && cd Data-visualisation-final-project
 python -m venv .venv
 source .venv/bin/activate            # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
@@ -65,8 +65,8 @@ répondants ayant répondu à la question. En dessous de 30 répondants, aucun p
 
 | Membre | Axe | Branche |
 |---|---|---|
-| Illan Seghir | 1 · Adoption | `axis-1` |
-| Johan Lin | 2 · Outils | `axis-2` |
-| Maxime Curie | 3 · Confiance | `axis-3` |
-| Alexis Hubert | 4 · Organisation | `axis-4` |
-| Thomas Ponchel | 5 · Expérience | `axis-5` |
+| Illan Seghir | 1 · Adoption | `feature/adoption` |
+| Johan Lin | 2 · Outils | `feature/outils` |
+| Maxime Curie | 3 · Confiance | `feature/confiance` |
+| Alexis Hubert | 4 · Organisation | `feature/organisation` |
+| Thomas Ponchel | 5 · Expérience | `feature/experience` |
