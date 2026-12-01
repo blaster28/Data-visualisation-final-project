@@ -1,11 +1,11 @@
 # Organisation du dépôt Git
 
-L'historique du dépôt est lu pour la notation : il doit montrer **qui a fait quoi**, étape par étape.
+L'historique du dépôt est lu pour la notation : il doit montrer qui a fait quoi, étape par étape.
 Chaque membre commite lui-même son travail, sous son propre compte GitHub.
 
 ## Une branche par membre
 
-Chaque membre travaille sur **sa** branche, qui contient sa partie du tronc commun **et** son axe.
+Chaque membre travaille sur sa branche, qui contient sa partie du tronc commun et son axe.
 Les fichiers des cinq branches sont tous différents : aucune fusion ne crée de conflit.
 
 | Branche | Membre | Partie du tronc commun | Axe |

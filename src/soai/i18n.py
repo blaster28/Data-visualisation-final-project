@@ -100,7 +100,7 @@ EN = {
     "Une confiance presque toujours conditionnelle": "Trust that is almost always conditional",
     "Ce que cela implique pour le sponsor": "What this means for the sponsor",
     """
-1. **L'usage est déjà là.** L'enjeu n'est plus l'adoption mais l'encadrement :
+1. **L'usage est déjà là.** Reste à l'encadrer :
    dans {pct} des cas (n = {n}), l'usage de l'IA est encore
    laissé à l'initiative de chacun.
 2. **La vérification est le vrai coût caché.** Le premier motif de perte de temps
@@ -111,7 +111,7 @@ EN = {
 
 Les cinq pages de gauche permettent d'explorer chaque point en détail.
 """: """
-1. **Usage is already there.** The issue is no longer adoption but governance:
+1. **Usage is already there.** It now needs a framework:
    in {pct} of cases (n = {n}), AI use is still
    left up to each individual.
 2. **Verification is the real hidden cost.** The leading cause of lost time
