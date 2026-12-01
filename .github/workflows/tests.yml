@@ -1,0 +1,22 @@
+# Runs the test suite on every pull request and on every push to main.
+# Streamlit Community Cloud redeploys main automatically: a red check here means
+# the change should not be merged (and would go live broken if it were).
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # The tests use small hand-made tables: no survey data download needed
+      - run: pytest
